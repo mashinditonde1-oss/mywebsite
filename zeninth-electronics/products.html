@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Zeninth Electronics</title>
+    <meta name="description" content="Explore our wide range of electronics including phones, laptops, tablets, solar systems, and accessories at Zeninth Electronics.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Dark theme for products page */
+        :root {
+            --bg-dark: #121212;
+            --card-bg: #1e1e1e;
+            --text-light: #e0e0e0;
+            --text-muted: #9e9e9e;
+            --primary: #0d6efd;
+            --border-color: #2d2d2d;
+        }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+        
+        .page-header {
+            background: linear-gradient(rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.9));
+            padding: 100px 0 60px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            gap: 10px;
+            padding: 15px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .filter-btn {
+            padding: 8px 18px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .product-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+        }
+        
+        .product-info h3 {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            color: var(--text-light);
+        }
+        
+        .product-info {
+            padding: 10px 0;
+        }
+        
+        .product-category {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        
+        .product-card h3 {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            color: var(--text-light);
+            min-height: auto;
+        }
+        
+        .product-card .price {
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .product-card .old-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 1rem;
+            margin-left: 10px;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .btn-wishlist {
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-wishlist:hover,
+        .btn-wishlist.active {
+            color: #ff4d4d;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .pagination a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            margin: 0 5px;
+            border-radius: 50%;
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .pagination a:hover,
+        .pagination a.active {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+        
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .filter-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                width: 80%;
+                margin-bottom: 10px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Zeninth <span>Electronics</span></h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="products.html" class="active">Products</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Products</h1>
+            <p>Discover our wide range of high-quality electronics at competitive prices</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" style="padding: 60px 0;">
+        <div class="container">
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Products</button>
+                <button class="filter-btn" data-filter="phones">Phones</button>
+                <button class="filter-btn" data-filter="laptops">Laptops</button>
+                <button class="filter-btn" data-filter="tablets">Tablets</button>
+                <button class="filter-btn" data-filter="solar">Solar Systems</button>
+                <button class="filter-btn" data-filter="accessories">Accessories</button>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="products-grid">
+                <!-- Samsung Galaxy S22 Ultra -->
+                <div class="product-card" data-category="phones">
+                    <div class="product-badge">New</div>
+                    <div class="product-image">
+                        <img src="images/s22-ultra.jpg" alt="Samsung Galaxy S22 Ultra">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Smartphones</span>
+                        <h3>Samsung Galaxy S22 Ultra (128GB)</h3>
+                        <span class="price">$350.00</span>
+                        <p>108MP Camera | S-Pen | 5G | 6.8” AMOLED</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/263773029654?text=Hi%20Zeninth%20Electronics!%20I%20would%20like%20to%20order%20the%20Samsung%20Galaxy%20S22%20Ultra%20(128GB)%20for%20$350" class="btn btn-secondary" target="_blank">Order on WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Samsung Galaxy M23 -->
+                <div class="product-card" data-category="phones">
+                    <div class="product-image">
+                        <img src="images/m23.jpg" alt="Samsung Galaxy M23">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Smartphones</span>
+                        <h3>Samsung Galaxy M23 (128GB)</h3>
+                        <span class="price">$120.00</span>
+                        <p>Big storage | Long battery life | Premium design</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/263773029654?text=Hi%20Zeninth%20Electronics!%20I%20would%20like%20to%20order%20the%20Samsung%20Galaxy%20M23%20(128GB)%20for%20$120" class="btn btn-secondary" target="_blank">Order on WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Samsung Galaxy A75 -->
+                <div class="product-card" data-category="phones">
+                    <div class="product-badge">Best Deal</div>
+                    <div class="product-image">
+                        <img src="images/a75.jpg" alt="Samsung Galaxy A75">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Smartphones</span>
+                        <h3>Samsung Galaxy A75 (128GB)</h3>
+                        <span class="price">$65.00</span>
+                        <p>128GB storage | Great performance | Long battery</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/263773029654?text=Hi%20Zeninth%20Electronics!%20I%20would%20like%20to%20order%20the%20Samsung%20Galaxy%20A75%20(128GB)%20for%20$65" class="btn btn-secondary" target="_blank">Order on WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kids Tablet -->
+                <div class="product-card" data-category="tablets">
+                    <div class="product-badge">-7%</div>
+                    <div class="product-image">
+                        <img src="images/kids-tablet.jpg" alt="Kids Tablet">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Tablets</span>
+                        <h3>7" Kids Tablet (512GB)</h3>
+                        <span class="price">$70.00 <span class="old-price">$75.00</span></span>
+                        <p>512GB storage | Kid-friendly | Durable design</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/263773029654?text=Hi%20Zeninth%20Electronics!%20I%20would%20like%20to%20order%20the%207%20Kids%20Tablet%20(512GB)%20for%20$70" class="btn btn-secondary" target="_blank">Order on WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Air Tab -->
+                <div class="product-card" data-category="tablets">
+                    <div class="product-image">
+                        <img src="images/air-tab.jpg" alt="Air Tab">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Tablets</span>
+                        <h3>Air Tab (1TB + 16GB RAM)</h3>
+                        <span class="price">$75.00</span>
+                        <p>1TB storage | 16GB RAM | All-day battery</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/263773029654?text=Hi%20Zeninth%20Electronics!%20I%20would%20like%20to%20order%20the%20Air%20Tab%20(1TB%20%2B%2016GB%20RAM)%20for%20$75" class="btn btn-secondary" target="_blank">Order on WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solar Borehole System -->
+                <div class="product-card" data-category="solar">
+                    <div class="product-badge">Popular</div>
+                    <div class="product-image">
+                        <img src="images/solar-borehole.jpg" alt="Solar Borehole System">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Solar Systems</span>
+                        <h3>Solar Borehole Pumping System</h3>
+                        <span class="price">$2,150.00</span>
+                        <p>Complete installation package | 1HP DC pump | 5000L tank</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/263773029654?text=Hi%20Zeninth%20Electronics!%20I'm%20interested%20in%20the%20Solar%20Borehole%20Pumping%20System%20for%20$2,150" class="btn btn-secondary" target="_blank">Inquire Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5.5KVA Solar System -->
+                <div class="product-card" data-category="solar">
+                    <div class="product-badge">Bestseller</div>
+                    <div class="product-image">
+                        <img src="images/5kva-solar.jpg" alt="5.5KVA Solar System">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Solar Systems</span>
+                        <h3>5.5KVA Solar System</h3>
+                        <span class="price">$1,780.00</span>
+                        <p>Complete installation | 6×450W panels | 5.5KVA hybrid inverter</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/263773029654?text=Hi%20Zeninth%20Electronics!%20I'm%20interested%20in%20the%205.5KVA%20Solar%20System%20for%20$1,780" class="btn btn-secondary" target="_blank">Inquire Now</a>
+                        </div>
+                    </div>
+                </div>
+                        <div class="product-actions">
+                            <button class="btn-wishlist" title="Add to wishlist">
+                                <i class="far fa-heart"></i>
+                
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <a href="#" class="active">1</a>
+                <a href="#"><i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp QR Code Button -->
+    <div class="whatsapp-qr-container">
+        <button id="whatsappQrBtn" class="whatsapp-float">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+        <div id="qrCodePopup" class="qr-popup">
+            <div class="qr-code-content">
+                <h3>Scan to Chat on WhatsApp</h3>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/263773029654" alt="WhatsApp QR Code">
+                <p>or click below</p>
+                <a href="https://wa.me/263773029654" class="btn btn-secondary" target="_blank">Open WhatsApp</a>
+                <button id="closeQrBtn" class="close-btn">×</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .whatsapp-qr-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .whatsapp-float {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+            transform: scale(1.1);
+        }
+        
+        .qr-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .qr-code-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            position: relative;
+            max-width: 300px;
+            width: 90%;
+        }
+        
+        .qr-code-content h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .qr-code-content img {
+            max-width: 100%;
+            height: auto;
+            margin: 15px 0;
+            border: 1px solid #eee;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .close-btn:hover {
+            color: #333;
+        }
+    </style>
+    
+    <script>
+        // WhatsApp QR Code Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const qrBtn = document.getElementById('whatsappQrBtn');
+            const qrPopup = document.getElementById('qrCodePopup');
+            const closeBtn = document.getElementById('closeQrBtn');
+            
+            qrBtn.addEventListener('click', function() {
+                qrPopup.style.display = 'flex';
+            });
+            
+            closeBtn.addEventListener('click', function() {
+                qrPopup.style.display = 'none';
+            });
+            
+            // Close when clicking outside the popup
+            window.addEventListener('click', function(event) {
+                if (event.target === qrPopup) {
+                    qrPopup.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+    <!-- Footer -->
+    <!-- Hidden Admin Login Link -->
+    <div style="position: fixed; bottom: 10px; right: 10px; z-index: 1000;">
+        <a href="admin/login.php" style="color: transparent; font-size: 1px;">.</a>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>Zeninth Electronics</h3>
+                    <p>Your trusted source for quality electronics in Zimbabwe. Where technology meets excellence.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> +263 77 302 9654</p>
+                    <p><i class="fas fa-envelope"></i> info@zeninthelectronics.co.zw</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Harare, Zimbabwe</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Zeninth Electronics. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/263773029654" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Product filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-filter');
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter products
+                    const products = document.querySelectorAll('.product-card');
+                    products.forEach(product => {
+                        if (category === 'all') {
+                            product.style.display = 'block';
+                        } else if (product.getAttribute('data-category') === category) {
+                            product.style.display = 'block';
+                        } else {
+                            product.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Wishlist functionality
+            const wishlistButtons = document.querySelectorAll('.btn-wishlist');
+            wishlistButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.querySelector('i').classList.toggle('far');
+                    this.querySelector('i').classList.toggle('fas');
+                    this.classList.toggle('active');
+                    
+                    // Show notification
+                    const productName = this.closest('.product-card').querySelector('h3').textContent;
+                    const message = this.classList.contains('active') 
+                        ? `Added ${productName} to wishlist` 
+                        : `Removed ${productName} from wishlist`;
+                    
+                    alert(message);
+                });
+            });
+        });
+    </script>
+    <!-- Gallery Script -->
+    <script src="js/gallery.js"></script>
+</body>
+</html>

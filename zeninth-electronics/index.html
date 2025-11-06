@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeninth Electronics - Premium Technology in Zimbabwe</title>
+    <meta name="description" content="Zeninth Electronics - Your trusted source for phones, laptops, tablets, and solar systems in Zimbabwe. Quality products at affordable prices.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Admin link styles */
+        .admin-link a {
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .admin-link a:hover {
+            background: rgba(255,255,255,0.1);
+            color: #4fc3f7;
+        }
+        
+        .admin-link .admin-text {
+            font-size: 0.85rem;
+        }
+        
+        .admin-link i {
+            font-size: 1rem;
+        }
+        
+        @media (max-width: 992px) {
+            .admin-link .admin-text {
+                display: none;
+            }
+            .admin-link i {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Nunito:wght@600&family=Open+Sans&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Zeninth <span>Electronics</span></h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="admin-link">
+                        <a href="/admin/" title="Admin Login">
+                            <i class="fas fa-user-shield"></i>
+                            <span class="admin-text">Admin</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/zim-bg.jpg') center/cover no-repeat;">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up" data-aos-delay="100">
+                <h1 class="animate-typing">Zeninth Electronics Zimbabwe</h1>
+                <p class="fade-in" data-aos="fade-up" data-aos-delay="300">Harare's Trusted Source for Premium Gadgets & Solar Solutions</p>
+                <div class="hero-highlights" data-aos="fade-up" data-aos-delay="400">
+                    <div class="highlight">✓ Same-Day Delivery in Harare</div>
+                    <div class="highlight">✓ Genuine Products Only</div>
+                    <div class="highlight">✓ Best Prices in Zimbabwe</div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="500">
+                    <a href="products.html" class="btn btn-primary pulse-animation">
+                        <span>Shop Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#featured" class="btn btn-outline">Our Bestsellers</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Showcase -->
+    <section class="tech-showcase">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Premium Tech for Zimbabwe</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Handpicked selection of the best devices in Harare</p>
+            
+            <div class="showcase-grid">
+                <div class="showcase-item" data-aos="fade-up" data-aos-delay="150">
+                    <div class="showcase-img" style="background-image: url('https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');">
+                        <div class="showcase-overlay">
+                            <h3>Premium Laptops</h3>
+                            <p>Zimbabwe's best selection of high-performance laptops for business and gaming</p>
+                            <a href="products.html?category=laptops" class="btn btn-outline">Shop Laptops</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="showcase-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="showcase-img" style="background-image: url('https://images.unsplash.com/photo-1511707171639-5f57f7a8a3e5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');">
+                        <div class="showcase-overlay">
+                            <h3>Latest Smartphones</h3>
+                            <p>New arrivals weekly - Get the latest models before they sell out</p>
+                            <a href="products.html?category=phones" class="btn btn-outline">View Phones</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="showcase-item" data-aos="fade-up" data-aos-delay="250">
+                    <div class="showcase-img" style="background-image: url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');">
+                        <div class="showcase-overlay">
+                            <h3>Solar Solutions</h3>
+                            <p>Beat load shedding with our reliable solar power systems</p>
+                            <a href="products.html?category=solar" class="btn btn-outline">Power Your Home</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tech-stats" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-item">
+                    <span class="stat-number">5000+</span>
+                    <span class="stat-label">Zimbabwean Customers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24-48h</span>
+                    <span class="stat-label">Delivery in Harare</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Genuine Products</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose-us">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Why Zimbabwe Chooses Zeninth</h2>
+                <p class="section-subtitle">Harare's most trusted electronics retailer since 2015</p>
+            </div>
+            
+            <div class="features">
+                <div class="feature" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Fast Harare Delivery</h3>
+                    <p>Order before 2PM for same-day delivery in Harare (CBD & surrounding areas).</p>
+                </div>
+                
+                <div class="feature" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Best Prices</h3>
+                    <p>We offer the most competitive prices in Zimbabwe, guaranteed.</p>
+                </div>
+                
+                <div class="feature" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Genuine Products</h3>
+                    <p>We source directly from authorized dealers to ensure 100% authenticity.</p>
+                </div>
+                
+            </div>
+            
+            <div class="cta-banner" data-aos="fade-up" data-aos-delay="100">
+                <div class="cta-content">
+                    <h3>Ready to experience the best in electronics?</h3>
+                    <p>Join thousands of satisfied customers who trust Zeninth Electronics</p>
+                </div>
+                <a href="products.html" class="btn btn-primary btn-pulse">
+                    <span>Shop Now</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/263773029654?text=Hello%20Zeninth%20Electronics!%20I%20have%20a%20question%20about%20your%20products.%20Could%20you%20please%20assist%20me%3F" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Customer Reviews -->
+    <section class="reviews-section">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="text-center" style="margin-bottom: 40px;">Don't just take our word for it - hear from our satisfied customers</p>
+            
+            <div class="reviews-container" id="reviews-container">
+                <!-- Reviews will be dynamically inserted here -->
+            </div>
+            
+            <div class="review-form-container">
+                <h3 class="text-center">Share Your Experience</h3>
+                <form id="review-form" class="review-form">
+                    <div class="form-group">
+                        <label for="review-name">Your Name</label>
+                        <input type="text" id="review-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Rating</label>
+                        <div class="star-rating">
+                            <span class="star" data-rating="1">☆</span>
+                            <span class="star" data-rating="2">☆</span>
+                            <span class="star" data-rating="3">☆</span>
+                            <span class="star" data-rating="4">☆</span>
+                            <span class="star" data-rating="5">☆</span>
+                            <input type="radio" name="rating" id="rating-1" value="1" class="rating-input">
+                            <input type="radio" name="rating" id="rating-2" value="2" class="rating-input">
+                            <input type="radio" name="rating" id="rating-3" value="3" class="rating-input">
+                            <input type="radio" name="rating" id="rating-4" value="4" class="rating-input">
+                            <input type="radio" name="rating" id="rating-5" value="5" class="rating-input" checked>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="review-product">Product Purchased</label>
+                        <select id="review-product" class="form-control" required>
+                            <option value="">Select a product</option>
+                            <option value="Smartphone X1 Pro">Smartphone X1 Pro</option>
+                            <option value="UltraBook Pro 15">UltraBook Pro 15"</option>
+                            <option value="Home Solar Kit 5KW">Home Solar Kit 5KW</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="review-comment">Your Review</label>
+                        <textarea id="review-comment" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Review</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>Zeninth Electronics</h3>
+                    <p>Your trusted source for quality electronics in Zimbabwe. Where technology meets excellence.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> +263 77 302 9654</p>
+                    <p><i class="fas fa-envelope"></i> info@zeninthelectronics.co.zw</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Harare, Zimbabwe</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Zeninth Electronics. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/263773029654" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/reviews.js"></script>
+    <script src="js/productLoader.js"></script>
+    <script src="js/background.js"></script>
+    
+    <!-- Technology & Services Section -->
+    <section class="tech-services-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Our Technology Solutions</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Cutting-edge technology for modern needs</p>
+            
+            <div class="tech-grid">
+                <!-- Tech Item 1 -->
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="150">
+                    <div class="tech-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Smartphones</h3>
+                    <p>Latest models from top brands with warranty</p>
+                    <div class="tech-hover">
+                        <p>Premium smartphones with the latest features and security updates</p>
+                    </div>
+                </div>
+                
+                <!-- Tech Item 2 -->
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="tech-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Laptops</h3>
+                    <p>Powerful computing for work and play</p>
+                    <div class="tech-hover">
+                        <p>High-performance laptops for business, gaming, and creative work</p>
+                    </div>
+                </div>
+                
+                <!-- Tech Item 3 -->
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="250">
+                    <div class="tech-icon">
+                        <i class="fas fa-tablet-alt"></i>
+                    </div>
+                    <h3>Tablets</h3>
+                    <p>Portable and versatile devices</p>
+                    <div class="tech-hover">
+                        <p>Perfect for entertainment, work, and education on the go</p>
+                    </div>
+                </div>
+                
+                <!-- Tech Item 4 -->
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="tech-icon">
+                        <i class="fas fa-solar-panel"></i>
+                    </div>
+                    <h3>Solar Solutions</h3>
+                    <p>Eco-friendly power for your home</p>
+                    <div class="tech-hover">
+                        <p>Complete solar power systems with installation and maintenance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Our Services</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Comprehensive support for all your tech needs</p>
+            
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Device Repairs</h3>
+                    <p>Expert repair services for all your electronic devices</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Warranty Support</h3>
+                    <p>Comprehensive warranty services for all products</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="250">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Home Installation</h3>
+                    <p>Professional installation of all your tech purchases</p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer service and technical support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <style>
+        /* Tech & Services Section Styling */
+        .tech-services-section, .services-section {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .services-section {
+            background-color: #fff;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Tech Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .tech-item {
+            background: #fff;
+            border-radius: 10px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .tech-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .tech-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4fc3f7, #1976d2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-item:hover .tech-icon {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #1976d2, #4fc3f7);
+        }
+        
+        .tech-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .tech-item p {
+            color: #666;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-hover {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: #1976d2;
+            color: white;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+        }
+        
+        .tech-item:hover .tech-hover {
+            bottom: 0;
+            opacity: 1;
+        }
+        
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: #4fc3f7;
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: #f0f9ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #1976d2;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            background: #1976d2;
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .service-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .tech-grid, .services-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    
+    <script>
+        // Initialize AOS animation library
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-out-cubic'
+        });
+    </script>
+</body>
+</html>
